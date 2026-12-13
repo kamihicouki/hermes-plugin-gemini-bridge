@@ -1,0 +1,56 @@
+manifest_version: 2
+name: gemini-bridge
+label: Gemini Bridge (MCP Cyclic + Push)
+version: 0.1.0
+description: Hybrid cyclic orchestration bridge between Hermes Agent, Gemini Workspace MCP, and Gemini Web / Spark sessions with loop guards, pluggable push adapters, and a Webapp dashboard.
+author: Nishikawa Daisaku
+license: Apache-2.0
+kind: standalone
+requires_hermes: ">=0.23.2"
+tags:
+  - gemini
+  - mcp
+  - browser
+  - orchestration
+  - bridge
+provides_tools:
+  - gemini_bridge_status
+  - gemini_list_sessions
+  - gemini_dispatch_task
+  - gemini_read_result
+  - gemini_browser_action
+  - gemini_circuit_breaker
+config_schema:
+  state_dir:
+    type: str
+    default: "~/.hermes/state/gemini-bridge"
+    description: "Directory for SQLite cyclic queue and audit database."
+  default_max_hops:
+    type: integer
+    default: 3
+    description: "Default maximum cyclic hop count per correlation chain (hard cap: 10)."
+  default_push_adapter:
+    type: str
+    default: "extension_bridge"
+    choices: [extension_bridge, macbook_cua, vps_cdp, pull_only]
+    description: "Default Push adapter used when dispatching interactive or wake-up actions."
+  macbook_cua_url:
+    type: str
+    default: ""
+    description: "Optional MacBook CUA MCP endpoint URL for remote Chrome actuation."
+  macbook_cua_token_env:
+    type: str
+    default: "MACBOOK_CUA_TOKEN"
+    description: "Environment variable name holding the Bearer token for MacBook CUA."
+  vps_cdp_url:
+    type: str
+    default: "http://127.0.0.1:9222"
+    description: "Optional local Chromium CDP HTTP base URL on the VPS."
+  bridge_token_env:
+    type: str
+    default: "GEMINI_BRIDGE_TOKEN"
+    description: "Environment variable name holding the Bearer token for Chrome Extension Bridge clients."
+  stale_claim_timeout_sec:
+    type: integer
+    default: 300
+    description: "Seconds before a claimed/running task without completion is eligible for stale recovery."
