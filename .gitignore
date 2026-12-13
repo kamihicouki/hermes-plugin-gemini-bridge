@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+*.db
+*.db-wal
+*.db-shm
+.env
+.hermes-catalog.json
+.hermes-package.json
+dist/
+build/
+*.egg-info/

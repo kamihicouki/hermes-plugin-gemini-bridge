@@ -1,0 +1,12 @@
+{
+  "name": "gemini-bridge",
+  "label": "Gemini Bridge",
+  "description": "Manage Gemini Web / Spark sessions, MCP cyclic task queue, push adapters, and loop-prevention circuit breaker.",
+  "icon": "Sparkles",
+  "version": "0.1.0",
+  "tab": {
+    "path": "/gemini-bridge",
+    "position": "end"
+  },
+  "api": "api.py"
+}
