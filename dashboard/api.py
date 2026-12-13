@@ -160,7 +160,8 @@ def post_task_cancel(task_id: str) -> dict[str, Any]:
 def post_task_retry(task_id: str) -> dict[str, Any]:
     res = core.retry_task(task_id, actor="dashboard")
     if not res.get("ok"):
-        code = 423 if res.get("error") == "circuit_breaker_tripped" else 400
+        err = res.get("error")
+        code = 423 if err == "circuit_breaker_tripped" else (404 if err == "task_not_found" else 400)
         raise HTTPException(status_code=code, detail=res)
     return res
 

@@ -515,6 +515,8 @@ def dispatch_task(
 
         resolved_corr = correlation_id.strip()
         resolved_hop = 0 if hop_count is None else int(hop_count)
+        if resolved_hop < 0:
+            return {"ok": False, "error": "invalid_hop_count", "detail": "hop_count must be >= 0"}
         if parent_task_id.strip():
             parent = conn.execute("SELECT * FROM tasks WHERE task_id = ?", (parent_task_id.strip(),)).fetchone()
             if not parent:

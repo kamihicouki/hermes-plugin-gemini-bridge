@@ -321,3 +321,18 @@ def test_cli_end_to_end(isolated_db: Path) -> None:
         check=True,
     )
     assert json.loads(comp.stdout)["task"]["status"] == "done"
+
+
+def test_negative_hop_count_rejected_and_retry_404() -> None:
+    bad = core.dispatch_task(prompt="Invalid hop", hop_count=-1, push_adapter="pull_only")
+    assert bad["ok"] is False
+    assert bad["error"] == "invalid_hop_count"
+
+    fastapi = pytest.importorskip("fastapi")
+    testclient = pytest.importorskip("fastapi.testclient")
+    from dashboard.api import router
+
+    app = fastapi.FastAPI()
+    app.include_router(router, prefix="/api/plugins/gemini-bridge")
+    client = testclient.TestClient(app)
+    assert client.post("/api/plugins/gemini-bridge/tasks/nonexistent/retry").status_code == 404
